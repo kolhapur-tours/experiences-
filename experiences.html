@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kolhapur experiences</title>
+<meta name="claude:search" content="A royal maroon and gold guide to experiences in Kolhapur: kushti wrestling, chappal and saaj craft, plateaus and wildlife, food, markets and the Siddhagiri village museum. Filter cards, pick a month, and build a trip list to copy.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Tiro+Devanagari+Marathi&display=swap">
+<style>
+:root{--maroon:#4a0815;--deep:#2a040c;--gold:#e8b647;--gold2:#fbe7a8;--saffron:#e8701a;--ivory:#fbf0d9;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ivory);font:500 1.2rem/1.5 "Cormorant Garamond",Georgia,serif}
+h1,h2,h3{font-family:"Cinzel Decorative",Georgia,serif;line-height:1.2;margin:0 0 8px;text-wrap:balance;color:var(--gold)}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;padding-block:56px 36px;background:radial-gradient(circle at 50% 20%,#8a1428,var(--maroon) 50%,var(--deep));position:relative;overflow:hidden}
+h1{font-size:clamp(2rem,8vw,4rem)}h2{text-align:center;font-size:clamp(1.6rem,5vw,2.4rem)}
+.mar{font-family:"Tiro Devanagari Marathi",serif;color:var(--saffron);font-size:1.5rem;margin:0}
+header i{position:absolute;top:-30px;width:12px;height:12px;border-radius:50% 0;background:var(--saffron);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(520px) rotate(720deg)}}
+section{padding-block:40px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+button{font:700 1.05rem "Cormorant Garamond",Georgia,serif;color:var(--gold2);background:var(--maroon);border:2px solid var(--gold);border-radius:26px 6px;padding:7px 18px;cursor:pointer;transition:.25s}
+button:hover{translate:0 -2px}button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--ivory);color:var(--deep);border:4px double var(--gold);border-radius:110px 110px 12px 12px;padding:34px 20px 18px;text-align:center;animation:rise .6s ease;transition:.3s}
+.card:hover{translate:0 -6px;box-shadow:0 0 26px #e8b64788}
+.card h3{color:#7b0d22;font-size:1.25rem}.card p{margin:0}
+.ico{font-size:2.6rem}.tip{font-size:1.05rem;border-top:1px solid var(--gold);padding-top:8px}
+.card a{color:#7b0d22;font-size:1rem}.card button{margin-top:auto}
+@keyframes rise{from{opacity:.3;transform:translateY(16px)}}
+.box{border:2px solid var(--gold);border-radius:16px;background:var(--maroon);padding:24px 18px;text-align:center}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--gold)}
+svg{width:100%;max-width:520px;display:block;margin:auto}
+.bead{animation:glint 2.1s ease-in-out infinite alternate}@keyframes glint{to{fill:#fff6d0}}
+#list{list-style-position:inside;padding:0}
+footer{padding-block:30px;background:var(--maroon);border-top:3px double var(--gold);font-size:1rem}
+footer a{color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}header i{display:none}}
+</style>
+</head>
+<body>
+<header><div id="petals" aria-hidden="true"></div><div class="wrap">
+<p class="mar" lang="mr">अनुभव कोल्हापूरचा</p><h1>Kolhapur, lived royally</h1>
+<p><em>Wrestling pits, master craftsmen, misty plateaus and fiery rassa</em></p></div></header>
+<main><p style="text-align:center"><a href="index.html" style="color:#fbe7a8">← Royal Kolhapur: lakes, dams and ghats</a></p>
+<section><div class="wrap"><h2>Choose your darbar</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div></section>
+<section><div class="wrap box"><h2>Which month are you coming?</h2>
+<label for="month" id="mname" style="display:block;font-size:1.5rem"></label><input id="month" type="range" min="0" max="11" value="11"><p id="season" aria-live="polite"></p></div></section>
+<section><div class="wrap"><h2>The Kolhapuri saaj</h2><p style="text-align:center">Traditionally a week of handwork, strung with 21 pendants. Many wearers today choose 10 to 12.</p>
+<div class="chips"><button data-n="21" aria-pressed="true">Traditional 21</button><button data-n="11" aria-pressed="false">Modern 11</button></div>
+<svg id="saaj" viewBox="0 0 520 290" role="img" aria-label="Stylised necklace with pendants"></svg></div></section>
+<section><div class="wrap box"><h2>My royal itinerary</h2><ol id="list"></ol><p id="empty">Press “Add to my trip” on any card.</p><button id="copy">Copy my list</button> <span id="said" aria-live="polite"></span></div></section>
+</main>
+<footer><div class="wrap"><p>Timings and fees change. Please confirm before you travel. Checked December 2026.</p><p>Sources:
+<a href="https://en.wikipedia.org/wiki/Khasbag_Wrestling_Stadium">Khasbag</a> · <a href="https://www.freepressjournal.in/pune/kolhapur-historic-khasbag-maidan-set-to-reopen-soil-prepared-with-age-old-wrestling-tradition-video">Free Press Journal</a> · <a href="https://www.lonelyplanet.com/india/kolhapur/attractions/motibag-thalim/a/poi-sig/1380771/356397">Lonely Planet</a> · <a href="https://en.wikipedia.org/wiki/Kolhapuri_chappal">Chappal</a> · <a href="https://en.wikipedia.org/wiki/Kolhapuri_saaj">Saaj</a> · <a href="https://en.wikipedia.org/wiki/Masai_Plateau">Masai Plateau</a> · <a href="https://en.wikipedia.org/wiki/Radhanagari_Wildlife_Sanctuary">Radhanagari</a> · <a href="https://en.wikipedia.org/wiki/Siddhagiri_Gramjivan_Museum_(Kaneri_Math)">Siddhagiri</a> · <a href="https://trawell.in/maharashtra/kolhapur/siddhagiri-gramjivan-museum">Trawell</a> · <a href="https://www.incredibleindia.gov.in/en/maharashtra/kolhapur/must-try-dishes-in-kolhapur">Incredible India</a></p></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const data=[
+['Culture','🤼','Motibag Talim','Watch wrestlers train in the red earthen pit of a traditional akhara. You can walk in.','Entrance is through a low doorway left of the Bhavani Mandap entrance. Dress and behave respectfully.'],
+['Culture','🏟️','Khasbag Maidan','A wrestling arena from Shahu Maharaj’s era, with room for about 30,000 around the ring. It hosted the Hind Kesari in 2012.','It was closed after a fire next door. Ask locally whether it has reopened.'],
+['Craft','🥿','Chappal workshops','Buffalo hide, vegetable tanning and no nails. A pair can take up to six weeks. GI tag granted in 2019.','Ask the maker about GI-marked pairs.'],
+['Craft','📿','Saaj jewellers','Kolhapur’s signature handmade necklace, built leaf by leaf.','Confirm gold purity and making charges. Ask before watching artisans work.'],
+['Nature','🌼','Masai Pathar','A basalt plateau about 30 km west of the city, near 900 m, with wildflowers, orchids and carnivorous plants.','Flowers peak in August and September. Stay on existing paths.'],
+['Nature','🦬','Radhanagari sanctuary','About 351 sq km of forest, famous for gaur, with leopards, sambar, giant squirrels and over 250 bird species.','Passes 7 am to 2:30 pm. Narrow roads close in the rains.'],
+['Nature','⛰️','Gaganbawada and Amba','Misty passes, forest valleys and quiet village drives past farms.','Drive in daylight. Monsoon fog can be thick.'],
+['Food','🍲','Kolhapuri misal','Spiced sprouts with farsan, onion and coriander, served with pav.','Ask for medium if you are new to the heat.'],
+['Food','🌶️','Tambda and pandhra rassa','A fiery red mutton broth and a gentle white one made with coconut milk. Try them with bhakri.','Cool down with solkadi, made from kokum and coconut milk.'],
+['Food','🥗','Rankala bhel','Puffed rice, sev, onion, tomato and Kolhapuri chutney by the lake.','Best in the evening.'],
+['Markets','🛍️','Bazaars and chappal lanes','Spices, jaggery, snacks and traditional wear, plus leather shops near the Mahalaxmi Temple.','Compare a few stalls before buying.'],
+['Museums','🏡','Siddhagiri museum','Village life sculpted in about 80 scenes with over 300 figures, across 7 acres at Kaneri, about 14 km away.','Listed as 9 am to 6 pm, ₹100. Please verify.'],
+['Culture','🪔','Fairs and folk evenings','Folk music, performances and temple fairs happen around the district.','Check local listings during your dates.']];
+const trip=[];
+function draw(c){$('grid').innerHTML='';data.filter(d=>c=='All'||d[0]==c).forEach(d=>{const a=document.createElement('article');a.className='card';
+a.innerHTML=`<div class="ico">${d[1]}</div><h3>${d[2]}</h3><p>${d[3]}</p><p class="tip"><em>${d[4]}</em></p><a href="https://www.google.com/maps/search/${encodeURIComponent(d[2]+' Kolhapur')}" target="_blank" rel="noopener">Find on map</a>`;
+const b=document.createElement('button');const set=()=>{const on=trip.includes(d[2]);b.textContent=on?'✓ Added':'Add to my trip';b.setAttribute('aria-pressed',on)};
+b.onclick=()=>{const i=trip.indexOf(d[2]);i<0?trip.push(d[2]):trip.splice(i,1);set();show()};set();a.append(b);$('grid').append(a)})}
+function show(){$('list').innerHTML=trip.map(t=>`<li>${t}</li>`).join('');$('empty').hidden=!!trip.length;$('said').textContent=''}
+['All','Culture','Craft','Nature','Food','Markets','Museums'].forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x==b));draw(c)};$('chips').append(b)});draw('All');show();
+$('copy').onclick=()=>{if(!trip.length){$('said').textContent='Add a place first.';return}const t=trip.join('\n');const no=()=>{getSelection().selectAllChildren($('list'));$('said').textContent='Selected. Copy it from your device menu.'};
+navigator.clipboard?navigator.clipboard.writeText(t).then(()=>$('said').textContent='Copied',no):no()};
+const M='January February March April May June July August September October November December'.split(' ');
+function season(){const m=+$('month').value;$('mname').textContent=M[m];$('season').textContent=m>=5&&m<=8?(m>=7?'Monsoon. Masai Pathar is in flower. Expect closed forest roads and slippery ghats.':'Monsoon. Lush ghats, but forest roads in Radhanagari may close.'):m>=2&&m<=4?'Summer heat. Explore outdoors early and keep afternoons for the museum and workshops.':'Cooler, drier months. Comfortable for markets, forest visits and drives.'}
+$('month').oninput=season;season();
+function saaj(n){let s='<path d="M40 30Q260 330 480 30" fill="none" stroke="#e8b647" stroke-width="5"/>';for(let i=0;i<n;i++){const t=(i+.5)/n,x=40+440*t,y=30+600*t*(1-t);s+=`<circle cx="${x}" cy="${y}" r="7" fill="#c4162f"/><path class="bead" style="animation-delay:${i*.1}s" d="M${x} ${y+6}q11 18 0 ${i==(n-1)/2?52:34}q-11-16 0-${i==(n-1)/2?52:34}" fill="#e8b647"/>`}$('saaj').innerHTML=s}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x==b));saaj(+b.dataset.n)});saaj(21);
+$('petals').innerHTML=Array.from({length:24},(_,i)=>`<i style="left:${i*4.2}%;animation-duration:${5+i%5}s;animation-delay:-${i*.7%6}s"></i>`).join('');
+</script>
+</body>
+</html>
